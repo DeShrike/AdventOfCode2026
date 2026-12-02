@@ -45,10 +45,6 @@ class Day2Solution(Aoc):
       return 103
 
    def ParseInput(self):
-      # rx = re.compile("^(?P<from>[A-Z0-9]{3}) = \((?P<left>[A-Z0-9]{3}), (?P<right>[A-Z0-9]{3})\)$")
-      # match = rx.search(line)
-      # pos = match["from"]
-
       data = []
       for line in self.inputdata:
          data.append(line)
@@ -88,7 +84,6 @@ class Day2Solution(Aoc):
       newprog = ""
       pos = 0
       while sum(counts) > 0:
-
          for b in range(len(pattern)):
             np = (pos - b) % len(pattern)
             if counts[np] > 0:
@@ -97,7 +92,7 @@ class Day2Solution(Aoc):
                pos = np
                break
 
-      print(newprog)
+      # print(newprog)
 
       # Run
       answer = self.run(newprog, pattern)
