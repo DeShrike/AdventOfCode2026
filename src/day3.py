@@ -52,15 +52,64 @@ class Day3Solution(Aoc):
 
    def TestDataB(self):
       self.inputdata.clear()
-      # self.TestDataA()    # If test data is same as test data for part A
+
       testdata = \
       """
-      1000
-      2000
-      3000
+      #.###
+      .##.#
+      ##.##
+      .#.#.
+      .##.#
       """
+
+      testdatax = \
+      """
+      ....................
+      ....................
+      ....................
+      ..............#.....
+      ..........#.........
+      ....................
+      ....................
+      ...............#....
+      ...........#........
+      ....................
+      ....................
+      ....................
+      ....................
+      ....................
+      ....................
+      ....................
+      ....................
+      ....................
+      ....................
+      ....................
+      """
+
+      testdata = \
+      """
+      ..#....
+      ....#..
+      .#....#
+      ...#...
+      #....#.
+      ..#....
+      ....#..
+      """
+
+      testdata = \
+      """
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+      """
+
       self.inputdata = [line.strip() for line in testdata.strip().split("\n")]
-      return None
+      return 196
 
    def ParseInput(self):
       data = []
@@ -68,6 +117,57 @@ class Day3Solution(Aoc):
          data.append(line)
 
       return data
+
+   def isSquareA(self, data, x: int, y: int, s: int) -> bool:
+      width = len(data[0])
+      height = len(data)
+      if x + s >= width:
+         return False
+      if y + s >= height:
+         return False
+      if data[y][x + s] != "#":
+         return False
+      if data[y + s][x + s] != "#":
+         return False
+      if data[y + s][x] != "#":
+         return False
+      return True
+
+   def isSquareB(self, data, x: int, y: int, s1: int, s2: int) -> bool:
+      width = len(data[0])
+      height = len(data)
+
+      ox = x
+      oy = y
+
+      x = x + s1
+      y = y + s2
+      if x >= width or y >= height or x < 0 or y < 0:
+         return False
+      if data[y][x] != "#":
+         return False
+
+      #print(f"{ox}, {oy}   {s1}  {s2}")
+      #print(f" -> {x}, {y}   {s1}  {s2}")
+
+      y = y + s1
+      x = x - s2
+      #print(f"   -> {x}, {y}   {s1}  {s2}")
+      if x >= width or y >= height or x < 0 or y < 0:
+         #print("C")
+         return False
+      if data[y][x] != "#":
+         #print("D")
+         return False
+      x = x - s1
+      y = y - s2
+      if x >= width or y >= height or x < 0 or y < 0:
+         #print("E")
+         return False
+      if data[y][x] != "#":
+         #print("F")
+         return False
+      return True
 
    def PartA(self):
       self.StartPartA()
@@ -83,10 +183,8 @@ class Day3Solution(Aoc):
          for x in range(width):
             if data[y][x] == "#":
                for s in range(1, width):
-                  if x + s < width and data[y][x + s] == "#":
-                     if y + s < height and data[y + s][x + s] == "#" and data[y + s][x] == "#":
-                        answer += 1
-
+                  if self.isSquareA(data, x, y, s):
+                     answer += 1
 
       self.ShowAnswer(answer)
 
@@ -94,9 +192,25 @@ class Day3Solution(Aoc):
       self.StartPartB()
 
       data = self.ParseInput()
-      answer = None
 
-      # Add solution here
+      width = len(data[0])
+      height = len(data)
+      print(f"{width} x {height}")
+      answer = 0
+
+      for y in range(height):
+         for x in range(width):
+            if data[y][x] == "#":
+               for s1 in range(width):
+                  if self.isSquareA(data, x, y, s1 + 1):
+                     answer += 1
+                  else:
+                     for s2 in range(width):
+                        if self.isSquareB(data, x, y, s1 + 1, s2 + 1):
+                           answer += 1
+
+      # Attempt 1: 11362 is too high
+      # Attempt 2: 1107 is too low
 
       self.ShowAnswer(answer)
 
