@@ -97,6 +97,40 @@ class Day3Solution(Aoc):
       ....#..
       """
 
+
+      testdata = \
+      """
+      ..#....
+      ....#..
+      .#....#
+      ...#...
+      #....#.
+      ..#....
+      ....#..
+      """
+
+      testdata = \
+      """
+      ...#...
+      .......
+      .......
+      #.....#
+      .......
+      .......
+      ...#...
+      """
+
+      testdata = \
+      """
+      #..#..#
+      .......
+      .......
+      #..#..#
+      .......
+      .......
+      #..#..#
+      """
+
       testdata = \
       """
       #######
@@ -167,6 +201,7 @@ class Day3Solution(Aoc):
       if data[y][x] != "#":
          #print("F")
          return False
+
       return True
 
    def PartA(self):
@@ -176,7 +211,7 @@ class Day3Solution(Aoc):
 
       width = len(data[0])
       height = len(data)
-      print(f"{width} x {height}")
+      #print(f"{width} x {height}")
       answer = 0
 
       for y in range(height):
@@ -195,22 +230,20 @@ class Day3Solution(Aoc):
 
       width = len(data[0])
       height = len(data)
-      print(f"{width} x {height}")
+      #print(f"{width} x {height}")
       answer = 0
 
       for y in range(height):
          for x in range(width):
             if data[y][x] == "#":
                for s1 in range(width):
-                  if self.isSquareA(data, x, y, s1 + 1):
-                     answer += 1
-                  else:
-                     for s2 in range(width):
-                        if self.isSquareB(data, x, y, s1 + 1, s2 + 1):
-                           answer += 1
+                  for s2 in range(width):
+                     if self.isSquareB(data, x, y, s1 + 1, s2):
+                        answer += 1
 
       # Attempt 1: 11362 is too high
       # Attempt 2: 1107 is too low
+      # Attempt 3: 1115 is correct
 
       self.ShowAnswer(answer)
 
