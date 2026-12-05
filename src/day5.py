@@ -1,6 +1,7 @@
 from aoc import Aoc
 from typing import List
 from enum import Enum
+from utilities import dirange
 import itertools
 import math
 import re
@@ -17,6 +18,7 @@ class Kind(Enum):
    BKSP = 4
    OCT = 5
    REPL = 6
+
 
 class Instruct():
    def __init__(self, part: str) -> None:
@@ -48,6 +50,8 @@ class Instruct():
       rx = re.compile("^\[(?P<num>[0-9]+)->(?P<num2>[0-9]+)\]$")
       match = rx.search(part)
       if match:
+         self.snum = match["num"]
+         self.snum2 = match["num2"]
          self.num = int(match["num"])
          self.num2 = int(match["num2"])
          self.kind = Kind.REPL
@@ -62,6 +66,12 @@ class Instruct():
          return
 
    def execute(self, value: int) -> int:
+      v = self._execute(value)
+      if v <= 9999:
+         return v
+      return value
+
+   def _execute(self, value: int) -> int:
       if self.kind == Kind.SET:
          return value * 10 + self.num
       if self.kind == Kind.DIV:
@@ -69,9 +79,9 @@ class Instruct():
       if self.kind == Kind.MULT:
          return value * self.num
       if self.kind == Kind.OCT:
-         return int(oct(value).replace("0o", ""))
+         return int(oct(value)[2:])
       if self.kind == Kind.REPL:
-         return int(str(value).replace(str(self.num), str(self.num2)))
+         return int(str(value).replace(self.snum, self.snum2))
       if self.kind == Kind.BKSP:
          return value // 10
       
@@ -124,21 +134,10 @@ class Day5Solution(Aoc):
 
    def TestDataB(self):
       self.inputdata.clear()
-      # self.TestDataA()    # If test data is same as test data for part A
-      testdata = \
-      """
-      1000
-      2000
-      3000
-      """
-      self.inputdata = [line.strip() for line in testdata.strip().split("\n")]
-      return None
+      self.TestDataA()
+      return 35332647
 
    def ParseInput(self):
-      # rx = re.compile("^(?P<from>[A-Z0-9]{3}) = \((?P<left>[A-Z0-9]{3}), (?P<right>[A-Z0-9]{3})\)$")
-      # match = rx.search(line)
-      # pos = match["from"]
-
       data = []
       for line in self.inputdata:
          data.append(line)
@@ -157,7 +156,6 @@ class Day5Solution(Aoc):
 
       data = self.ParseInput()
       instructions = [Instruct(part) for part in data[0].split(" ")]
-      answer = 0
 
       answers = set()
       for ii in itertools.permutations(instructions * 3, 3):
@@ -171,10 +169,23 @@ class Day5Solution(Aoc):
       self.StartPartB()
 
       data = self.ParseInput()
-      answer = None
+      instructions = [Instruct(part) for part in data[0].split(" ")]
 
-      # Add solution here
+      answers = set()
+      for i in instructions:
+         answers.add(i.execute(0))
 
+      while True:
+         oldcount = len(answers)
+         newanswers = set()
+         for value in answers:
+            for i in instructions:
+               newanswers.add(i.execute(value))
+         answers = answers.union(newanswers)
+         if oldcount == len(answers):
+            break
+
+      answer = sum(list(answers))
       self.ShowAnswer(answer)
 
 
