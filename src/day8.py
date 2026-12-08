@@ -39,15 +39,9 @@ class Day8Solution(Aoc):
 
    def TestDataB(self):
       self.inputdata.clear()
-      # self.TestDataA()    # If test data is same as test data for part A
-      testdata = \
-      """
-      1000
-      2000
-      3000
-      """
-      self.inputdata = [line.strip() for line in testdata.strip().split("\n")]
-      return None
+      self.TestDataA()
+      self.addstart = 100_000_000_000_000
+      return "edebcaac"
 
    def ParseInput(self):
       # rx = re.compile("^(?P<from>[A-Z0-9]{3}) = \((?P<left>[A-Z0-9]{3}), (?P<right>[A-Z0-9]{3})\)$")
@@ -84,10 +78,7 @@ class Day8Solution(Aoc):
       while len(seed) < start + length:
          step += 1
          part = "".join(list(reversed(seed[step - 1:step - 1 + step])))
-         #print(part)
          seed += part
-         #print(f"Step {step}\n{seed}")
-         #a = input()
 
       answer = seed[start - 1:start + length - 1]
       self.ShowAnswer(answer)
@@ -96,9 +87,11 @@ class Day8Solution(Aoc):
       self.StartPartB()
 
       data = self.ParseInput()
+      seed, start, length = self.Parse(data)
+      print(seed, start, length)
+
       answer = None
 
-      # Add solution here
 
       self.ShowAnswer(answer)
 
