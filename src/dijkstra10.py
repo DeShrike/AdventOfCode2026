@@ -16,11 +16,11 @@ def BuildGraph(data):
 
         costs[(x, y)] = 1e9
         neighbours = {}
-        for nx, ny in neighbours4( x, y, (width, height) ):
-            #if data[ny][nx] == 9999:
-            #    continue
-
-            neighbours[(nx, ny)] = int(data[ny][nx])
+        for nx, ny in neighbours4(x, y, (width, height) ):
+            if data[ny][nx] not in ".":
+               neighbours[(nx, ny)] = 1_000_000
+            else:
+               neighbours[(nx, ny)] = int(1)
         if len(neighbours) > 0:
             graph[(x, y)] = neighbours
 

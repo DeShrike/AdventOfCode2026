@@ -92,6 +92,27 @@ class Day8Solution(Aoc):
 
       answer = None
 
+"""
+   kqrbhfpvqrpfkqrb
+603	
+640	37
+678	38
+717	39
+757	40
+798	41
+840	42
+883	43
+927	44
+972	45
+1018	46
+1065	47
+1113	48
+1162	49
+1212	50
+1263	51
+1315	52
+
+"""
 
       self.ShowAnswer(answer)
 

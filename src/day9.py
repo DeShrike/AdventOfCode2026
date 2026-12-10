@@ -225,8 +225,8 @@ class Day9Solution(Aoc):
          if not found:
             break         
 
-      #for row in grid:
-      #   print("".join(row))
+      for row in grid:
+         print("".join(row))
 
       answer = self.CalcTime(grid)
       self.ShowAnswer(answer)

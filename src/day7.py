@@ -113,6 +113,12 @@ class Day7Solution(Aoc):
             return l
       return None
 
+   def FindS(self, locations: List[Location], name: str) -> Location:
+      for l in locations:
+         if l.name == name and l.x is not None:
+            return l
+      return None
+
    def Solve(self, locations: List[Location]) -> None:
 
       def solve1():
@@ -122,7 +128,7 @@ class Day7Solution(Aoc):
             if l.other is not None:
                other = self.Find(locations, l.other)
                if other is None:
-                  print(l)
+                  #print(l)
                   l.x = 0
                   l.y = 0
                   continue
@@ -158,7 +164,7 @@ class Day7Solution(Aoc):
 
       while any(l.x is None for l in locations):
          todo = [l for l in locations if l.x is None]
-         print(len(todo), todo[0].name)
+         #print(len(todo), todo[0].name)
          solve1()
          if len(todo) == 522:
             break
@@ -169,8 +175,41 @@ class Day7Solution(Aoc):
       data = self.ParseInput()
 
       locations = [Location(line) for line in data]
-      #for l in locations:
-      #   print(l)
+      self.Solve(locations)
+   
+      l = self.Find(locations, "SHOVEL")
+      answer = f"{l.x},{l.y}"
+
+      self.ShowAnswer(answer)
+
+   def PartB(self):
+      self.StartPartB()
+
+      data = self.ParseInput()
+      answer = None
+
+      #locations = [Location(line) for line in data]
+
+      """
+      locations = []
+      for line in data:
+         l = Location(line)
+         ll = self.Find(locations, l.name)
+         if ll is not None:
+            if l.x is not None:
+               ll.x = l.x
+               ll.y = l.y
+            elif ll.x is not None:
+               l.x = ll.x
+               l.y = ll.y
+            print(f"Dubbel: {ll.name}")
+            print(l)
+            print(ll)
+            print(" ")
+         locations.append(l)
+      aa = input()
+      """
+
 
       print(f"Count {len(locations)}")
       nieuwe = []
@@ -195,14 +234,16 @@ class Day7Solution(Aoc):
       print(f"Count {len(locations)}")
       aa = input()
 
+
       self.Solve(locations)
-   
+
+
+
+
       def show(name: str) -> None:
-         l = self.Find(locations, name)
-         if l is None:
-            print(f"{name} not found")
-         else:
-            print(l)
+         for l in locations:
+            if l.name == name:
+               print(l)
 
       print("---------------")
       show("GN")
@@ -212,27 +253,15 @@ class Day7Solution(Aoc):
       show("RBRC")
       show("HRH")
       show("VGFVJ")
+      show("DFKC")
 
-      l = self.Find(locations, "SHOVEL")
-      answer = f"{l.x},{l.y}"
 
-      self.ShowAnswer(answer)
-
-   def PartB(self):
-      self.StartPartB()
-
-      data = self.ParseInput()
-      answer = None
-
-      locations = [Location(line) for line in data]
-      #for l in locations:
-      #   print(l)
-
-      #self.Solve(locations)
    
       l = self.Find(locations, "X")
       print(l)
       answer = f"{l.x},{l.y}"
+
+
 
       self.ShowAnswer(answer)
 
