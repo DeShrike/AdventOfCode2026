@@ -48,15 +48,8 @@ class Day11Solution(Aoc):
 
    def TestDataB(self):
       self.inputdata.clear()
-      # self.TestDataA()    # If test data is same as test data for part A
-      testdata = \
-      """
-      1000
-      2000
-      3000
-      """
-      self.inputdata = [line.strip() for line in testdata.strip().split("\n")]
-      return None
+      self.TestDataA()
+      return 40
 
    def ParseInput(self):
       rx1 = re.compile("^acc = acc \+ (?P<num>[\-0-9]*)$")
@@ -65,8 +58,6 @@ class Day11Solution(Aoc):
       rx4 = re.compile("^acc = acc \+ (?P<num>[\-0-9]*) if acc > (?P<cond>[\-0-9]*)$")
       rx5 = re.compile("^acc = (?P<num>[\-0-9]*) \- acc if acc < (?P<cond>[\-0-9]*)$")
       rx6 = re.compile("^acc = (?P<num>[\-0-9]*) \- acc if acc > (?P<cond>[\-0-9]*)$")
-      # match = rx.search(line)
-      # pos = match["from"]
 
       data = []
       for line in self.inputdata:
